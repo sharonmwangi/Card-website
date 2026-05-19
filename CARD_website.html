@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CARD – Centre for Ageing and Rural Development</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2d6a4f;
+    --green-light: #52b788;
+    --green-pale: #d8f3dc;
+    --green-dark: #1b4332;
+    --brown: #7c5c3e;
+    --cream: #fdf8f0;
+    --cream-dark: #f0e8d8;
+    --text: #2a2420;
+    --text-muted: #6b5c4e;
+    --white: #ffffff;
+    --radius: 12px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid #e8ddd0;
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--text);
+  }
+  .nav-logo-circle {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--green-pale);
+    border: 2px solid var(--green-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 14px; color: var(--green-dark);
+  }
+  .nav-logo-text strong { font-size: 15px; font-weight: 600; display: block; color: var(--green-dark); }
+  .nav-logo-text span { font-size: 11px; color: var(--text-muted); letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    color: var(--text-muted); transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: var(--white);
+    padding: 9px 20px; border-radius: 8px;
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--green-dark); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, #40916c 100%);
+    color: var(--white);
+    padding: 100px 2rem 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: var(--green-pale);
+    padding: 5px 16px; border-radius: 20px;
+    font-size: 13px; letter-spacing: 0.08em;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700; line-height: 1.2;
+    max-width: 760px; margin: 0 auto 20px;
+  }
+  .hero h1 em { font-style: italic; color: #95d5b2; }
+  .hero p {
+    font-size: 1.1rem; max-width: 560px;
+    margin: 0 auto 36px;
+    color: rgba(255,255,255,0.82);
+    font-weight: 300;
+  }
+  .hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--white); color: var(--green-dark);
+    padding: 13px 28px; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.5); color: var(--white);
+    padding: 13px 28px; border-radius: 8px;
+    text-decoration: none; font-weight: 500; font-size: 15px;
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+  /* STATS */
+  .stats {
+    background: var(--white);
+    padding: 50px 2rem;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+    border-bottom: 1px solid #e8ddd0;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 20px 48px;
+    border-right: 1px solid #e8ddd0;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700;
+    color: var(--green-dark);
+    display: block;
+  }
+  .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+  /* SECTION WRAPPER */
+  .section { padding: 80px 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: 12px; letter-spacing: 0.1em; font-weight: 600;
+    color: var(--green); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    color: var(--green-dark); margin-bottom: 16px;
+  }
+  .section-subtitle {
+    font-size: 1rem; color: var(--text-muted);
+    max-width: 580px; margin-bottom: 48px;
+    line-height: 1.8;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .about-img-placeholder {
+    border-radius: var(--radius);
+    background: var(--green-pale);
+    border: 2px dashed var(--green-light);
+    height: 380px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--green);
+    font-size: 14px; gap: 10px;
+  }
+  .about-img-placeholder svg { width: 48px; height: 48px; opacity: 0.5; }
+  .about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+  .value-chip {
+    background: var(--cream-dark);
+    border-radius: 8px; padding: 12px 16px;
+    font-size: 14px; font-weight: 500; color: var(--green-dark);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .value-chip::before { content: '✦'; color: var(--green-light); font-size: 10px; }
+
+  /* PROGRAMS */
+  .programs-bg { background: var(--cream-dark); padding: 80px 0; }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px; margin-top: 48px;
+  }
+  .program-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 28px 24px;
+    border: 1px solid #e8ddd0;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .program-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(45,106,79,0.12); }
+  .program-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 16px;
+  }
+  .program-card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--green-dark); }
+  .program-card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+  .program-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--green); font-size: 13px; font-weight: 600;
+    margin-top: 14px; text-decoration: none;
+  }
+  .program-link:hover { text-decoration: underline; }
+
+  /* GALLERY SECTION */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 14px; margin-top: 40px;
+  }
+  .gallery-placeholder {
+    background: var(--green-pale);
+    border-radius: var(--radius);
+    border: 2px dashed var(--green-light);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--green); font-size: 12px; gap: 6px;
+    font-weight: 500;
+  }
+  .gallery-placeholder:nth-child(1) { grid-column: 1 / 3; height: 220px; }
+  .gallery-placeholder:nth-child(2) { height: 220px; }
+  .gallery-placeholder:nth-child(3),
+  .gallery-placeholder:nth-child(4),
+  .gallery-placeholder:nth-child(5) { height: 160px; }
+
+  /* VOLUNTEER */
+  .volunteer-section {
+    background: var(--green-dark);
+    padding: 80px 2rem;
+    color: var(--white);
+  }
+  .volunteer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .volunteer-section .section-tag { color: #95d5b2; }
+  .volunteer-section .section-title { color: var(--white); }
+  .volunteer-section p { color: rgba(255,255,255,0.75); font-size: 1rem; line-height: 1.8; margin-bottom: 24px; }
+  .opp-list { display: flex; flex-direction: column; gap: 14px; }
+  .opp-item {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .opp-badge {
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 11px; font-weight: 700; padding: 3px 10px;
+    border-radius: 20px; white-space: nowrap; margin-top: 2px;
+    letter-spacing: 0.04em;
+  }
+  .opp-item h4 { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .opp-item p { font-size: 13px; color: rgba(255,255,255,0.6); margin: 0; line-height: 1.55; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 48px; }
+  .contact-card {
+    background: var(--white); border-radius: var(--radius);
+    border: 1px solid #e8ddd0;
+    padding: 32px;
+  }
+  .contact-row {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid #f0e8d8;
+  }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--green-pale); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .contact-row strong { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 2px; }
+  .contact-row p { font-size: 14px; color: var(--text); line-height: 1.5; }
+  .contact-form-card {
+    background: var(--white); border-radius: var(--radius);
+    border: 1px solid #e8ddd0; padding: 32px;
+  }
+  .contact-form-card h3 { font-size: 1.2rem; margin-bottom: 20px; color: var(--green-dark); }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { font-size: 13px; font-weight: 500; color: var(--text-muted); display: block; margin-bottom: 6px; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 10px 14px;
+    border: 1px solid #e8ddd0; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    background: var(--cream); color: var(--text);
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--green-light); }
+  .form-group textarea { height: 100px; resize: vertical; }
+  .form-submit {
+    width: 100%; background: var(--green); color: var(--white);
+    border: none; padding: 12px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .form-submit:hover { background: var(--green-dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-dark);
+    color: rgba(255,255,255,0.7);
+    padding: 48px 2rem 28px;
+  }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+  .footer-brand p { font-size: 14px; line-height: 1.7; margin-top: 14px; max-width: 300px; }
+  .footer-col h4 { color: var(--white); font-size: 14px; font-weight: 600; margin-bottom: 14px; letter-spacing: 0.04em; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul a { text-decoration: none; color: rgba(255,255,255,0.6); font-size: 14px; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--green-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+  .footer-logo-text { font-family: 'Playfair Display', serif; color: var(--white); font-size: 16px; font-weight: 600; }
+
+  /* ANNOUNCEMENT BAR */
+  .top-bar {
+    background: var(--brown);
+    color: rgba(255,255,255,0.9);
+    text-align: center;
+    padding: 9px 2rem;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .top-bar a { color: var(--green-pale); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .about-grid, .volunteer-inner, .contact-grid, .footer-top { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid #e8ddd0; padding: 16px 24px; }
+    .stats { flex-direction: column; align-items: center; }
+    .nav-links { display: none; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-placeholder:nth-child(1) { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  📢 CARD is calling for volunteers for our 2025 outreach season. <a href="#volunteer">Apply now →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-circle">CARD</div>
+    <div class="nav-logo-text">
+      <strong>CARD Kenya</strong>
+      <span>Celebrating Old Age</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Involved</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Est. 2008 · Nakuru, Kenya</div>
+  <h1>Championing the dignity, welfare<br>and rights of <em>older persons</em> in Kenya</h1>
+  <p>A national nonprofit working to empower older Kenyans through research, advocacy, and sustainable development programs across rural communities.</p>
+  <div class="hero-buttons">
+    <a href="#programs" class="btn-primary">Our Programs</a>
+    <a href="#volunteer" class="btn-outline">Volunteer With Us</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <span class="stat-num">2,000+</span>
+    <span class="stat-label">Older Persons Reached Daily</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">60+</span>
+    <span class="stat-label">Volunteers Nationwide</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">5+</span>
+    <span class="stat-label">NGO & CBO Partners</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">150</span>
+    <span class="stat-label">Households Supported</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">3</span>
+    <span class="stat-label">Regions: Rift Valley, Western, Nyanza</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">About CARD</div>
+        <h2 class="section-title">A movement built by and for Kenya's older generation</h2>
+        <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.85; margin-bottom: 20px;">
+          Founded in 2008 and nurtured at Egerton University's Department of Sociology and Anthropology, CARD began as a community-based organization with a single aim: to champion the welfare and rights of older persons in rural Kenya.
+        </p>
+        <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.85; margin-bottom: 28px;">
+          Today, CARD is a registered national nonprofit bringing together communities, government, civil society, and researchers to tackle poverty, exclusion, and the invisible burdens carried by Kenya's elderly — especially older women caring for orphaned grandchildren.
+        </p>
+        <div class="about-values">
+          <div class="value-chip">Stewardship</div>
+          <div class="value-chip">Integrity</div>
+          <div class="value-chip">Professionalism</div>
+          <div class="value-chip">Efficiency</div>
+        </div>
+      </div>
+      <div>
+        <div class="about-img-placeholder">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="24" cy="24" r="20"/>
+            <circle cx="24" cy="18" r="6"/>
+            <path d="M12 36c0-6.627 5.373-12 12-12s12 5.373 12 12"/>
+          </svg>
+          <span>Upload a photo here</span>
+          <span style="font-size:12px; color: var(--green-light)">Field photos from outreach activities</span>
+        </div>
+        <div style="margin-top: 20px; background: var(--cream-dark); border-radius: var(--radius); padding: 20px 22px;">
+          <p style="font-style:italic; font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--green-dark); line-height: 1.7;">
+            "Envisions a society that appreciates, strengthens, develops, and promotes the wellbeing of older persons and recognizes them as productive contributors to development."
+          </p>
+          <p style="font-size: 13px; color: var(--text-muted); margin-top: 10px; font-weight: 500;">— CARD Vision Statement</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs" class="programs-bg">
+  <div class="section" style="padding-top: 0; padding-bottom: 0;">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Our Programs</h2>
+    <p class="section-subtitle">We work across nine thematic areas to address the full complexity of older persons' lives — from food on the table to legal rights in court.</p>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-icon">🌾</div>
+        <h3>Food Security & Nutrition</h3>
+        <p>Capacity building for older small-scale farmers, agricultural input support, and promoting sustainable livelihoods in rural communities.</p>
+        <a href="#contact" class="program-link">Learn more →</a>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">⚖️</div>
+        <h3>Legal Consultation</h3>
+        <p>Free legal clinics addressing pension follow-up, wills and probate, guardianship, and age discrimination for older persons.</p>
+        <a href="#contact" class="program-link">Learn more →</a>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🏥</div>
+        <h3>Health & Wellbeing</h3>
+        <p>HIV/AIDS awareness, preventive healthcare access, nutrition support, and safe water and sanitation advocacy for older communities.</p>
+        <a href="#contact" class="program-link">Learn more →</a>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">📋</div>
+        <h3>Policy, Research & Advocacy</h3>
+        <p>Evidence-based advocacy with government and civil society to include older persons in national and county development strategies.</p>
+        <a href="#contact" class="program-link">Learn more →</a>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🤝</div>
+        <h3>Vulnerability & Social Protection</h3>
+        <p>Safety net programs and cash transfer advocacy to alleviate extreme poverty and food insecurity among older Kenyans.</p>
+        <a href="#contact" class="program-link">Learn more →</a>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">📚</div>
+        <h3>Education & Intergenerational Learning</h3>
+        <p>Literacy circles, vocational training, and community forums connecting elders' indigenous knowledge with younger generations.</p>
+        <a href="#contact" class="program-link">Learn more →</a>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🌿</div>
+        <h3>Environment & Climate Change</h3>
+        <p>Preserving indigenous ecological knowledge for climate adaptation and sustainable rural land use management.</p>
+        <a href="#contact" class="program-link">Learn more →</a>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🛡️</div>
+        <h3>Disaster Risk Reduction</h3>
+        <p>Integrating emergency preparedness with long-term development to reduce vulnerability among older persons to natural disasters.</p>
+        <a href="#contact" class="program-link">Learn more →</a>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">♿</div>
+        <h3>Old Age & Disability</h3>
+        <p>Identification, counselling, and care support for older persons with physical and mental disabilities, plus caregiver training.</p>
+        <a href="#contact" class="program-link">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section">
+    <div class="section-tag">Field Work</div>
+    <h2 class="section-title">From the Field</h2>
+    <p class="section-subtitle">Moments from our outreach activities across Rift Valley, Western, and Nyanza regions. Upload real field photos here to tell the full story.</p>
+    <div class="gallery-grid">
+      <div class="gallery-placeholder" style="grid-column: 1 / 3; height: 220px;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Featured field photo — Nakuru Outreach 2024</span>
+      </div>
+      <div class="gallery-placeholder" style="height: 220px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Upload photo</span>
+      </div>
+      <div class="gallery-placeholder" style="height: 160px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Upload photo</span>
+      </div>
+      <div class="gallery-placeholder" style="height: 160px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Upload photo</span>
+      </div>
+      <div class="gallery-placeholder" style="height: 160px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Upload photo</span>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 28px;">
+      <a href="#contact" style="display: inline-flex; align-items: center; gap: 6px; color: var(--green); font-weight: 600; text-decoration: none; font-size: 15px;">
+        View all field visits →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER -->
+<section id="volunteer" class="volunteer-section">
+  <div class="volunteer-inner">
+    <div>
+      <div class="section-tag">Join Us</div>
+      <h2 class="section-title" style="color: var(--white);">Volunteer with CARD</h2>
+      <p>We welcome volunteers and interns from Kenya and internationally — for 3 to 12 months — to work alongside our teams and partner organizations across the country.</p>
+      <p>Students, fresh graduates, and professionals with backgrounds in gerontology, public health, gender studies, food security, community development, and related fields are especially encouraged to apply.</p>
+      <a href="#contact" class="btn-primary" style="display: inline-block;">Apply to Volunteer</a>
+    </div>
+    <div class="opp-list">
+      <div class="opp-item">
+        <span class="opp-badge">Open</span>
+        <div>
+          <h4>Human Rights & Empowerment</h4>
+          <p>Field visits, workshop development, and rights campaign support for older persons.</p>
+        </div>
+      </div>
+      <div class="opp-item">
+        <span class="opp-badge">Open</span>
+        <div>
+          <h4>Child Advocacy</h4>
+          <p>Supporting orphans and vulnerable children in care of older grandparents.</p>
+        </div>
+      </div>
+      <div class="opp-item">
+        <span class="opp-badge">Open</span>
+        <div>
+          <h4>Rural & Micro-Enterprise</h4>
+          <p>Savings schemes, microcredit support, and sustainable farming for older households.</p>
+        </div>
+      </div>
+      <div class="opp-item">
+        <span class="opp-badge">Open</span>
+        <div>
+          <h4>Programme Development & Fundraising</h4>
+          <p>Assist in proposal writing, donor relations, and programme quality assurance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section">
+    <div class="section-tag">Reach Out</div>
+    <h2 class="section-title">Get in Touch</h2>
+    <p class="section-subtitle">Whether you want to partner, volunteer, donate, or simply learn more — we'd love to hear from you.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--green-dark);">Our Office</h3>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">JSC Building, 1st Floor, off Nakuru-Nairobi Highway, Behind Triton Petrol Station</p>
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Address</strong>
+            <p>P.O. Box 18246, Nakuru 20100, Kenya</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Phone</strong>
+            <p>020 238 2354 · 0733 556 859 · 0722 556 859</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <strong>Email</strong>
+            <p>cardkenya@gmail.com</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <strong>Website</strong>
+            <p>www.card.org <span style="font-size:12px; color: var(--green-light);">(under construction)</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <h3>Send us a message</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Volunteering / Partnership / Other">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us how you'd like to get involved..."></textarea>
+        </div>
+        <button class="form-submit">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-text">CARD Kenya</div>
+        <p>Centre for Ageing and Rural Development — championing the dignity and rights of older persons across Kenya since 2008.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#programs">Our Programs</a></li>
+          <li><a href="#gallery">Field Gallery</a></li>
+          <li><a href="#volunteer">Volunteer</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#programs">Food Security</a></li>
+          <li><a href="#programs">Legal Consultation</a></li>
+          <li><a href="#programs">Health & Wellbeing</a></li>
+          <li><a href="#programs">Rights & Entitlements</a></li>
+          <li><a href="#programs">Policy & Research</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Centre for Ageing and Rural Development (CARD). All rights reserved.</span>
+      <span>Registered NGO · Nakuru, Kenya</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
